@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap');
+
+:root{
+    --main:#ff69b4;
+    --second:#c084fc;
+    --bg1:#ffd6ea;
+    --bg2:#e9d5ff;
+    --glass:rgba(255,255,255,.22);
+    --border:rgba(255,255,255,.35);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Baloo 2",cursive;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    color:#444;
+}
+
+.bg{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top left,#ffffff99,transparent 40%),
+    radial-gradient(circle at bottom right,#ffffff55,transparent 40%);
+    z-index:-2;
+}
+
+#cursor{
+    position:fixed;
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background:#ff7eb633;
+    filter:blur(40px);
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:-1;
+}
+
+.card{
+    width:min(92%,420px);
+    margin-top:50px;
+    padding:28px;
+    text-align:center;
+    border-radius:28px;
+    background:var(--glass);
+    backdrop-filter:blur(18px);
+    border:1px solid var(--border);
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+.emoji{
+    font-size:50px;
+}
+
+h1{
+    color:var(--main);
+    font-size:45px;
+}
+
+.sub{
+    opacity:.7;
+    margin-bottom:20px;
+}
+
+.countdown{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.box{
+    background:#ffffff30;
+    border-radius:18px;
+    padding:15px 5px;
+}
+
+.box span{
+    display:block;
+    font-size:32px;
+    color:var(--second);
+    font-weight:bold;
+}
+
+.progress{
+    margin:20px 0 10px;
+    height:12px;
+    background:#ffffff40;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+#progress{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--main),var(--second));
+    transition:.5s;
+}
+
+#quote{
+    margin:20px 0;
+}
+
+.buttons{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+button{
+    border:none;
+    padding:12px 22px;
+    border-radius:30px;
+    background:linear-gradient(135deg,var(--main),var(--second));
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+    font-size:15px;
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.05);
+}
+
+.gameCard{
+    width:min(92%,420px);
+    margin:25px 0;
+    padding:25px;
+    border-radius:28px;
+    background:var(--glass);
+    backdrop-filter:blur(18px);
+    border:1px solid var(--border);
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.1);
+}
+
+#gameArea{
+    position:relative;
+    margin-top:20px;
+    height:250px;
+    border-radius:20px;
+    background:#ffffff25;
+    overflow:hidden;
+}
+
+.heart{
+    position:absolute;
+    font-size:28px;
+    cursor:pointer;
+    user-select:none;
+    animation:pop .2s;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+#gift{
+    position:fixed;
+    inset:0;
+    background:#0005;
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.giftBox{
+    width:320px;
+    padding:30px;
+    text-align:center;
+    border-radius:25px;
+    background:white;
+}
+
+footer{
+    margin:20px;
+    opacity:.7;
+}
+
+#hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+.floatHeart{
+    position:absolute;
+    bottom:-40px;
+    font-size:22px;
+    animation:float 10s linear forwards;
+    opacity:.6;
+}
+
+@keyframes float{
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+@media(max-width:500px){
+
+.countdown{
+grid-template-columns:repeat(2,1fr);
+}
+
+.box span{
+font-size:28px;
+}
+
+h1{
+font-size:38px;
+}
+
+button{
+width:100%;
+}
+
+}
